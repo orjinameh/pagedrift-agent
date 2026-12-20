@@ -7,5 +7,15 @@
     "start": "next start",
     "lint": "next lint",
     "night-shift": "tsx scripts/night-shift.ts"
+  },
+  "dependencies": {
+    "mongodb": "^7.10.1",
+    "mongodb-memory-server": "^12.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
   }
 }
