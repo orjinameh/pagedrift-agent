@@ -1,4 +1,4 @@
 node_modules
 .next
 .env*
-runs/*.pid
+runs/*.pidtirion-safe.sh
