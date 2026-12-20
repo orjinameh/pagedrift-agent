@@ -1,0 +1,13 @@
+{
+  "_sample": true,
+  "run_id": "SAMPLE",
+  "generated_at": "2026-12-19T00:00:00Z",
+  "routes_scanned": 7,
+  "broken": 5,
+  "fixed": 4,
+  "unfixed_with_reason": [
+    {"route": "/export", "reason": "Quality gate failed after 3 retries"}
+  ],
+  "duration_hours": 0,
+  "pr_url": ""
+}

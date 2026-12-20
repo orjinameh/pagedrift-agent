@@ -1,0 +1,16 @@
+{
+  "_sample": true,
+  "run_id": "SAMPLE",
+  "generated_at": "2026-12-19T00:00:00Z",
+  "status": "resumed",
+  "killed_at": "2026-12-19T03:12:00Z",
+  "resumed_at": "2026-12-19T03:12:09Z",
+  "last_checkpoint_at": "2026-12-19T03:11:58Z",
+  "next_step": "route=/invoices scenario=s14 patch=9f2c1a",
+  "completed": [
+    {"route": "/invoices", "scenario_id": "s01", "patch_hash": "none", "state": "done"},
+    {"route": "/invoices", "scenario_id": "s02", "patch_hash": "none", "state": "done"},
+    {"route": "/feed", "scenario_id": "s03", "patch_hash": "none", "state": "done"},
+    {"route": "/invoices", "scenario_id": "s14", "patch_hash": "9f2c1a", "state": "pending"}
+  ]
+}

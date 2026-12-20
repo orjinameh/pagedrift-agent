@@ -1,0 +1,12 @@
+{
+  "_sample": true,
+  "run_id": "SAMPLE",
+  "generated_at": "2026-12-19T00:00:00Z",
+  "status": "OK",
+  "url": "",
+  "conditions": [
+    {"metric": "New bugs", "status": "OK", "value": "0", "threshold": "0"},
+    {"metric": "New vulnerabilities", "status": "OK", "value": "0", "threshold": "0"},
+    {"metric": "Security hotspots reviewed", "status": "OK", "value": "100%", "threshold": "100%"}
+  ]
+}
