@@ -17,3 +17,9 @@
 - The Next.js server handles the UI and API routes
 - A separate Node script performs the unattended long-run checks
 - No pagination logic lives inside the Next server's request cycle
+
+## Fuzzer walk and reproduction
+
+- `lib/fuzzer/walk.ts` drives each route deterministically with `await hook(page, db, pageItems)` between pages and a 100-page safety cap; no threads or timers.
+- `walk.ts` follows each route's actual parameter signature in `lib/sandbox/routes.ts` (including passing `{ page, limit }` to `listExport`, and a far-future `createdAt` sentinel on page 1 for `listCreatedAtCursor`).
+- `scripts/repro.ts` evaluates each `(route, scenario)` pair in a fresh in-memory MongoDB seeded with seed 123 and `pageSize` 5, compares returned ids filtered to the before∩after fair truth set via `groundTruth()`/`compare()` from `lib/fuzzer/oracle.ts`, records `extraneous` separately, and writes `data/repro.json` atomically via temp file + rename.

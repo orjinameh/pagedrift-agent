@@ -1,0 +1,186 @@
+{
+  "run_id": "repro-2141ddaa-406e-4f7a-8df8-7fe682b41e48",
+  "generated_at": "2026-12-20T20:00:41.534Z",
+  "results": [
+    {
+      "route": "listOffset",
+      "scenario": "head-insert",
+      "unique": 25,
+      "duplicates": 2,
+      "skipped": 0,
+      "dupIds": [
+        "6b2833e6ad986ef4bf958242",
+        "6b2833e6ad986ef4bf958241"
+      ],
+      "skippedIds": [],
+      "extraneous": 0,
+      "exactMatch": false
+    },
+    {
+      "route": "listOffset",
+      "scenario": "mid-delete",
+      "unique": 23,
+      "duplicates": 0,
+      "skipped": 0,
+      "dupIds": [],
+      "skippedIds": [],
+      "extraneous": 0,
+      "exactMatch": true
+    },
+    {
+      "route": "listOffset",
+      "scenario": "tied-timestamp",
+      "unique": 25,
+      "duplicates": 1,
+      "skipped": 0,
+      "dupIds": [
+        "6b2833e6ad986ef4bf958275"
+      ],
+      "skippedIds": [],
+      "extraneous": 0,
+      "exactMatch": false
+    },
+    {
+      "route": "listCreatedAtCursor",
+      "scenario": "head-insert",
+      "unique": 25,
+      "duplicates": 0,
+      "skipped": 0,
+      "dupIds": [],
+      "skippedIds": [],
+      "extraneous": 0,
+      "exactMatch": true
+    },
+    {
+      "route": "listCreatedAtCursor",
+      "scenario": "mid-delete",
+      "unique": 25,
+      "duplicates": 0,
+      "skipped": 0,
+      "dupIds": [],
+      "skippedIds": [],
+      "extraneous": 0,
+      "exactMatch": true
+    },
+    {
+      "route": "listCreatedAtCursor",
+      "scenario": "tied-timestamp",
+      "unique": 25,
+      "duplicates": 0,
+      "skipped": 0,
+      "dupIds": [],
+      "skippedIds": [],
+      "extraneous": 0,
+      "exactMatch": true
+    },
+    {
+      "route": "listPagePerPage",
+      "scenario": "head-insert",
+      "unique": 25,
+      "duplicates": 2,
+      "skipped": 0,
+      "dupIds": [
+        "6b2833e7ad986ef4bf9582de",
+        "6b2833e7ad986ef4bf9582dd"
+      ],
+      "skippedIds": [],
+      "extraneous": 0,
+      "exactMatch": false
+    },
+    {
+      "route": "listPagePerPage",
+      "scenario": "mid-delete",
+      "unique": 23,
+      "duplicates": 0,
+      "skipped": 0,
+      "dupIds": [],
+      "skippedIds": [],
+      "extraneous": 0,
+      "exactMatch": true
+    },
+    {
+      "route": "listPagePerPage",
+      "scenario": "tied-timestamp",
+      "unique": 25,
+      "duplicates": 1,
+      "skipped": 0,
+      "dupIds": [
+        "6b2833e8ad986ef4bf958311"
+      ],
+      "skippedIds": [],
+      "extraneous": 0,
+      "exactMatch": false
+    },
+    {
+      "route": "listExport",
+      "scenario": "head-insert",
+      "unique": 25,
+      "duplicates": 2,
+      "skipped": 0,
+      "dupIds": [
+        "6b2833e8ad986ef4bf95832c",
+        "6b2833e8ad986ef4bf95832b"
+      ],
+      "skippedIds": [],
+      "extraneous": 0,
+      "exactMatch": false
+    },
+    {
+      "route": "listExport",
+      "scenario": "mid-delete",
+      "unique": 23,
+      "duplicates": 0,
+      "skipped": 0,
+      "dupIds": [],
+      "skippedIds": [],
+      "extraneous": 0,
+      "exactMatch": true
+    },
+    {
+      "route": "listExport",
+      "scenario": "tied-timestamp",
+      "unique": 25,
+      "duplicates": 1,
+      "skipped": 0,
+      "dupIds": [
+        "6b2833e8ad986ef4bf95835f"
+      ],
+      "skippedIds": [],
+      "extraneous": 0,
+      "exactMatch": false
+    },
+    {
+      "route": "listClean",
+      "scenario": "head-insert",
+      "unique": 25,
+      "duplicates": 0,
+      "skipped": 0,
+      "dupIds": [],
+      "skippedIds": [],
+      "extraneous": 0,
+      "exactMatch": true
+    },
+    {
+      "route": "listClean",
+      "scenario": "mid-delete",
+      "unique": 25,
+      "duplicates": 0,
+      "skipped": 0,
+      "dupIds": [],
+      "skippedIds": [],
+      "extraneous": 0,
+      "exactMatch": true
+    },
+    {
+      "route": "listClean",
+      "scenario": "tied-timestamp",
+      "unique": 25,
+      "duplicates": 0,
+      "skipped": 0,
+      "dupIds": [],
+      "skippedIds": [],
+      "extraneous": 0,
+      "exactMatch": true
+    }
+  ]
+}
