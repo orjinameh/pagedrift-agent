@@ -62,11 +62,11 @@ export async function listOffset(db: any, params: { page: number; limit: number 
 }
 
 // 2. listCreatedAtCursor: cursor is only createdAt, filter createdAt < c
-export async function listCreatedAtCursor(db: any, params: { createdAt: Date }): Promise<{ items: ListItem[]; nextCursor?: CursorInfo }> {
-  const { createdAt } = params;
+export async function listCreatedAtCursor(db: any, params: { createdAt: Date; limit?: number }): Promise<{ items: ListItem[]; nextCursor?: CursorInfo }> {
+  const { createdAt, limit = 50 } = params;
   const filter = { createdAt: { $lt: createdAt } };
   const total = await countInvoices(db, filter);
-  const items = await fetchInvoices(db, filter, 0, 50);
+  const items = await fetchInvoices(db, filter, 0, limit);
   let nextCursor: CursorInfo | undefined;
   if (items.length > 0) {
     const last = items[items.length - 1];
@@ -106,15 +106,15 @@ export async function listExport(db: any, params: { page: number; limit: number 
 // 5. listClean: the CORRECT version, for a control.
 // Sort by {createdAt:-1,_id:-1} and use the composite cursor
 // (createdAt < c) OR (createdAt = c AND _id < id)
-export async function listClean(db: any, params: { createdAt?: Date; _id?: ObjectId }): Promise<{ items: ListItem[]; nextCursor?: CursorInfo }> {
-  const { createdAt, _id } = params;
+export async function listClean(db: any, params: { createdAt?: Date; _id?: ObjectId; limit?: number }): Promise<{ items: ListItem[]; nextCursor?: CursorInfo }> {
+  const { createdAt, _id, limit = 50 } = params;
   
   // Build composite filter
   if (createdAt && _id) {
     const createdAtFilter = { createdAt: { $lt: createdAt } };
     const idFilter = { createdAt: createdAt, _id: { $lt: _id } };
     const combinedFilter = { $or: [createdAtFilter, idFilter] };
-    const items = await fetchInvoices(db, combinedFilter, 0, 50);
+    const items = await fetchInvoices(db, combinedFilter, 0, limit);
     let nextCursor: CursorInfo | undefined;
     if (items.length > 0) {
       const last = items[items.length - 1];
@@ -123,7 +123,7 @@ export async function listClean(db: any, params: { createdAt?: Date; _id?: Objec
     return { items, nextCursor };
   } else {
     // No cursor provided, return all sorted newest first
-    const items = await fetchInvoices(db, {}, 0, 50);
+    const items = await fetchInvoices(db, {}, 0, limit);
     let nextCursor: CursorInfo | undefined;
     if (items.length > 0) {
       const last = items[items.length - 1];

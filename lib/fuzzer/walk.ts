@@ -52,6 +52,7 @@ async function callRoute(
     case 'listCreatedAtCursor':
       return await listCreatedAtCursor(db, {
         createdAt: cursor ? cursor.createdAt : INITIAL_CREATED_AT_SENTINEL,
+        limit: pageSize,
       });
     case 'listPagePerPage':
       return await listPagePerPage(db, { page, per_page: pageSize });
@@ -60,7 +61,9 @@ async function callRoute(
     case 'listClean':
       return await listClean(
         db,
-        cursor ? { createdAt: cursor.createdAt, _id: cursor._id } : {}
+        cursor
+          ? { createdAt: cursor.createdAt, _id: cursor._id, limit: pageSize }
+          : { limit: pageSize }
       );
     default:
       throw new Error(`Unknown route: ${routeName}`);

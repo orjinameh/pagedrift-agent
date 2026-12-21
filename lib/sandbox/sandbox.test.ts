@@ -76,4 +76,33 @@ describe('Sandbox - seeding and routes', () => {
     
     expect(allItems).toHaveLength(25);
   });
+
+  it('listClean with limit 5 returns 5 items on page 1 and walks 25 unique ids', async () => {
+    const db = mongoClient.db();
+    await seedInvoices(db, { seed: 123 });
+    const { listClean } = await import('./routes');
+
+    const firstPage = await listClean(db, { limit: 5 });
+    expect(firstPage.items).toHaveLength(5);
+
+    const ids: string[] = firstPage.items.map(item => String(item._id));
+    let cursor = firstPage.nextCursor;
+    while (cursor) {
+      const nextPage = await listClean(db, {
+        createdAt: cursor.createdAt,
+        _id: cursor._id,
+        limit: 5,
+      });
+      if (nextPage.items.length === 0) {
+        break;
+      }
+      for (const item of nextPage.items) {
+        ids.push(String(item._id));
+      }
+      cursor = nextPage.nextCursor;
+    }
+
+    expect(ids).toHaveLength(25);
+    expect(new Set(ids).size).toBe(25);
+  });
 });

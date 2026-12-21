@@ -58,6 +58,10 @@ async function getMaxSeqAndCreatedAt(db: Db): Promise<{ maxSeq: number; maxCreat
 
 const SCENARIOS: Scenario[] = [
   {
+    name: 'baseline',
+    createHook: () => () => {},
+  },
+  {
     name: 'head-insert',
     createHook: () => async (page, db) => {
       if (page !== 1) return;
@@ -94,6 +98,22 @@ const SCENARIOS: Scenario[] = [
           .toArray();
         const unreturned = docs.filter((doc) => !seenIds.has(String(doc._id)));
         const toDelete = unreturned.slice(0, 2).map((doc) => doc._id);
+        if (toDelete.length > 0) {
+          await db.collection('invoices').deleteMany({ _id: { $in: toDelete } });
+        }
+      };
+    },
+  },
+  {
+    name: 'delete-behind',
+    createHook: () => {
+      const seenIds: ObjectId[] = [];
+      return async (page, db, pageItems: WalkItem[]) => {
+        for (const item of pageItems) {
+          seenIds.push(item._id);
+        }
+        if (page !== 2) return;
+        const toDelete = seenIds.slice(0, 2);
         if (toDelete.length > 0) {
           await db.collection('invoices').deleteMany({ _id: { $in: toDelete } });
         }
