@@ -8,12 +8,15 @@ import { ObjectId, type Db } from 'mongodb';
 import { startDb, stopDb, getDb } from '../lib/sandbox/db';
 import { seedInvoices } from '../lib/sandbox/seed';
 import { ROUTES } from '../lib/sandbox/routes';
+import { ROUTES_FIXED, ensureIndexes } from '../lib/sandbox/routes.fixed';
 import { groundTruth, compare } from '../lib/fuzzer/oracle';
-import { walk, type WalkHook, type WalkItem } from '../lib/fuzzer/walk';
+import { walk, type RouteInput, type WalkHook, type WalkItem } from '../lib/fuzzer/walk';
+import { walkFixed } from '../lib/fuzzer/walkFixed';
 
 const SEED = 123;
 const PAGE_SIZE = 5;
 const OUTPUT_PATH = path.resolve(process.cwd(), 'data', 'repro.json');
+const FIXED_OUTPUT_PATH = path.resolve(process.cwd(), 'data', 'repro.fixed.json');
 
 interface ReproResult {
   route: string;
@@ -175,14 +178,19 @@ function printTable(results: ReproResult[]): void {
   }
 }
 
-async function runCase(route: (typeof ROUTES)[number], scenario: Scenario): Promise<ReproResult> {
+async function runCase(route: Exclude<RouteInput, string>, scenario: Scenario, isFixed: boolean): Promise<ReproResult> {
   await startDb();
   try {
     const db = await getDb();
     await seedInvoices(db, { seed: SEED });
+    if (isFixed) {
+      await ensureIndexes(db);
+    }
 
     const beforeIds = await groundTruth(db);
-    const returnedIds = await walk(db, route, PAGE_SIZE, scenario.createHook());
+    const returnedIds = isFixed
+      ? await walkFixed(db, route, PAGE_SIZE, scenario.createHook())
+      : await walk(db, route, PAGE_SIZE, scenario.createHook());
     const afterIds = await groundTruth(db);
 
     const afterSet = new Set(afterIds);
@@ -210,11 +218,14 @@ async function runCase(route: (typeof ROUTES)[number], scenario: Scenario): Prom
 }
 
 async function main(): Promise<void> {
+  const isFixed = process.argv[2] === 'fixed';
+  const routes = isFixed ? ROUTES_FIXED : ROUTES;
+  const outputPath = isFixed ? FIXED_OUTPUT_PATH : OUTPUT_PATH;
   const results: ReproResult[] = [];
 
-  for (const route of ROUTES) {
+  for (const route of routes) {
     for (const scenario of SCENARIOS) {
-      results.push(await runCase(route, scenario));
+      results.push(await runCase(route, scenario, isFixed));
     }
   }
 
@@ -224,7 +235,7 @@ async function main(): Promise<void> {
     results,
   };
 
-  await writeJsonAtomic(OUTPUT_PATH, report);
+  await writeJsonAtomic(outputPath, report);
   printTable(results);
 }
 

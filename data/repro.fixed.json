@@ -1,0 +1,226 @@
+{
+  "run_id": "repro-0fdc462a-f6e9-45bb-bed1-7b88d7b59370",
+  "generated_at": "2026-12-22T20:38:50.641Z",
+  "results": [
+    {
+      "route": "listOffset",
+      "scenario": "baseline",
+      "unique": 25,
+      "duplicates": 0,
+      "skipped": 0,
+      "dupIds": [],
+      "skippedIds": [],
+      "extraneous": 0,
+      "exactMatch": true
+    },
+    {
+      "route": "listOffset",
+      "scenario": "head-insert",
+      "unique": 25,
+      "duplicates": 0,
+      "skipped": 0,
+      "dupIds": [],
+      "skippedIds": [],
+      "extraneous": 0,
+      "exactMatch": true
+    },
+    {
+      "route": "listOffset",
+      "scenario": "mid-delete",
+      "unique": 23,
+      "duplicates": 0,
+      "skipped": 0,
+      "dupIds": [],
+      "skippedIds": [],
+      "extraneous": 0,
+      "exactMatch": true
+    },
+    {
+      "route": "listOffset",
+      "scenario": "delete-behind",
+      "unique": 23,
+      "duplicates": 0,
+      "skipped": 0,
+      "dupIds": [],
+      "skippedIds": [],
+      "extraneous": 2,
+      "exactMatch": true
+    },
+    {
+      "route": "listOffset",
+      "scenario": "tied-timestamp",
+      "unique": 25,
+      "duplicates": 0,
+      "skipped": 0,
+      "dupIds": [],
+      "skippedIds": [],
+      "extraneous": 0,
+      "exactMatch": true
+    },
+    {
+      "route": "listCreatedAtCursor",
+      "scenario": "baseline",
+      "unique": 25,
+      "duplicates": 0,
+      "skipped": 0,
+      "dupIds": [],
+      "skippedIds": [],
+      "extraneous": 0,
+      "exactMatch": true
+    },
+    {
+      "route": "listCreatedAtCursor",
+      "scenario": "head-insert",
+      "unique": 25,
+      "duplicates": 0,
+      "skipped": 0,
+      "dupIds": [],
+      "skippedIds": [],
+      "extraneous": 0,
+      "exactMatch": true
+    },
+    {
+      "route": "listCreatedAtCursor",
+      "scenario": "mid-delete",
+      "unique": 23,
+      "duplicates": 0,
+      "skipped": 0,
+      "dupIds": [],
+      "skippedIds": [],
+      "extraneous": 0,
+      "exactMatch": true
+    },
+    {
+      "route": "listCreatedAtCursor",
+      "scenario": "delete-behind",
+      "unique": 23,
+      "duplicates": 0,
+      "skipped": 0,
+      "dupIds": [],
+      "skippedIds": [],
+      "extraneous": 2,
+      "exactMatch": true
+    },
+    {
+      "route": "listCreatedAtCursor",
+      "scenario": "tied-timestamp",
+      "unique": 25,
+      "duplicates": 0,
+      "skipped": 0,
+      "dupIds": [],
+      "skippedIds": [],
+      "extraneous": 0,
+      "exactMatch": true
+    },
+    {
+      "route": "listPagePerPage",
+      "scenario": "baseline",
+      "unique": 25,
+      "duplicates": 0,
+      "skipped": 0,
+      "dupIds": [],
+      "skippedIds": [],
+      "extraneous": 0,
+      "exactMatch": true
+    },
+    {
+      "route": "listPagePerPage",
+      "scenario": "head-insert",
+      "unique": 25,
+      "duplicates": 0,
+      "skipped": 0,
+      "dupIds": [],
+      "skippedIds": [],
+      "extraneous": 0,
+      "exactMatch": true
+    },
+    {
+      "route": "listPagePerPage",
+      "scenario": "mid-delete",
+      "unique": 23,
+      "duplicates": 0,
+      "skipped": 0,
+      "dupIds": [],
+      "skippedIds": [],
+      "extraneous": 0,
+      "exactMatch": true
+    },
+    {
+      "route": "listPagePerPage",
+      "scenario": "delete-behind",
+      "unique": 23,
+      "duplicates": 0,
+      "skipped": 0,
+      "dupIds": [],
+      "skippedIds": [],
+      "extraneous": 2,
+      "exactMatch": true
+    },
+    {
+      "route": "listPagePerPage",
+      "scenario": "tied-timestamp",
+      "unique": 25,
+      "duplicates": 0,
+      "skipped": 0,
+      "dupIds": [],
+      "skippedIds": [],
+      "extraneous": 0,
+      "exactMatch": true
+    },
+    {
+      "route": "listExport",
+      "scenario": "baseline",
+      "unique": 25,
+      "duplicates": 0,
+      "skipped": 0,
+      "dupIds": [],
+      "skippedIds": [],
+      "extraneous": 0,
+      "exactMatch": true
+    },
+    {
+      "route": "listExport",
+      "scenario": "head-insert",
+      "unique": 25,
+      "duplicates": 0,
+      "skipped": 0,
+      "dupIds": [],
+      "skippedIds": [],
+      "extraneous": 0,
+      "exactMatch": true
+    },
+    {
+      "route": "listExport",
+      "scenario": "mid-delete",
+      "unique": 23,
+      "duplicates": 0,
+      "skipped": 0,
+      "dupIds": [],
+      "skippedIds": [],
+      "extraneous": 0,
+      "exactMatch": true
+    },
+    {
+      "route": "listExport",
+      "scenario": "delete-behind",
+      "unique": 23,
+      "duplicates": 0,
+      "skipped": 0,
+      "dupIds": [],
+      "skippedIds": [],
+      "extraneous": 2,
+      "exactMatch": true
+    },
+    {
+      "route": "listExport",
+      "scenario": "tied-timestamp",
+      "unique": 25,
+      "duplicates": 0,
+      "skipped": 0,
+      "dupIds": [],
+      "skippedIds": [],
+      "extraneous": 0,
+      "exactMatch": true
+    }
+  ]
+}
