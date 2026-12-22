@@ -1,0 +1,42 @@
+name: night-shift
+on:
+  workflow_dispatch:
+    inputs:
+      first_seconds: { default: '11400' }
+      hours: { default: '6.2' }
+env:
+  RUN_DIR: state/runs
+  OUT_DIR: state/data
+  SKIP_TIRION: '1'
+  NIGHT_HOURS: ${{ inputs.hours }}
+jobs:
+  first:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm ci
+      - name: Run, then SIGKILL
+        run: |
+          mkdir -p state/home state/runs
+          HOME=$PWD/state/home timeout -s KILL ${{ inputs.first_seconds }} node --import tsx scripts/night-shift.ts || echo "$(date -u +%FT%TZ) SIGKILL exit=$?" | tee -a state/runs/night-shift.log
+      - uses: actions/upload-artifact@v4
+        with: { name: night-first, path: state, include-hidden-files: true }
+  resume:
+    needs: first
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with: { name: night-first, path: state }
+      - name: Resume from checkpoint
+        run: HOME=$PWD/state/home node --import tsx scripts/night-shift.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: night-result, path: state, include-hidden-files: true }
