@@ -2,3 +2,8 @@ node_modules
 .next
 .env*
 runs/*.pidtirion-safe.sh
+output.txt
+*.tsbuildinfo
+runs/checkpoint*
+runs/*.tmp
+runs/kill-test/
