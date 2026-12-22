@@ -2,7 +2,7 @@
 // Vitest tests for sandbox routes and seeding
 import { describe, it, expect, beforeAll, afterAll, beforeEach } from 'vitest';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { MongoClient } from 'mongodb';
+import { MongoClient, ObjectId } from 'mongodb';
 import { seedInvoices } from './seed';
 import { ROUTES } from './routes';
 
