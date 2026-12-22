@@ -36,7 +36,9 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { name: night-first, path: state }
       - name: Resume from checkpoint
-        run: HOME=$PWD/state/home node --import tsx scripts/night-shift.ts
+        run: |
+          chmod -R go-rwx state
+          HOME=$PWD/state/home node --import tsx scripts/night-shift.ts
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: night-result, path: state, include-hidden-files: true }
