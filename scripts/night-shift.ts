@@ -101,7 +101,7 @@ function askTirion(route: string) {
     `and whether the fixed version resolves it.`;
   for (let attempt = 1; attempt <= 3; attempt++) {
     try {
-      const answer = execFileSync('bash', ['tirion-safe.sh', '--prompt', prompt], {
+      const answer = execFileSync('/bin/bash', ['tirion-safe.sh', '--prompt', prompt], {
         encoding: 'utf8',
         timeout: 10 * 60 * 1000,
       });
@@ -134,7 +134,7 @@ async function main() {
   const spent = () => batches().reduce((sum, v) => sum + v.ms, 0);
 
   const resumedAt = done.size ? new Date().toISOString() : null;
-  const lastBefore = [...done.values()].map((v) => v.at).sort().pop() ?? null;
+  const lastBefore = [...done.values()].map((v) => v.at).sort((a, b) => String(a).localeCompare(String(b))).pop() ?? null;
   log(`${resumedAt ? 'RESUME' : 'START'} pid=${process.pid} saved_steps=${done.size} patch=${patchHash} target_hours=${HOURS}`);
 
   for (const route of process.env.SKIP_TIRION ? [] : ROUTES) {
@@ -163,7 +163,7 @@ async function main() {
       status,
       killed_at: resumedAt ? lastBefore : null,
       resumed_at: resumedAt,
-      last_checkpoint_at: all.map((v) => v.at).sort().pop() ?? null,
+      last_checkpoint_at: all.map((v) => v.at).sort((a, b) => String(a).localeCompare(String(b))).pop() ?? null,
       next_step: status === 'done' ? '' : `batch ${n}`,
       completed: all.slice(-20).map((v) => ({ route: v.route, scenario_id: v.step, patch_hash: v.patchHash, state: 'done' })),
     });

@@ -117,7 +117,7 @@ function encodeCursor(createdAt: Date, _id: ObjectId): string {
   };
   const jsonStr = JSON.stringify(obj);
   // base64url encode without padding
-  const b64 = Buffer.from(jsonStr, 'utf8').toString('base64').replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
+  const b64 = Buffer.from(jsonStr, 'utf8').toString('base64url');
   return b64;
 }
 

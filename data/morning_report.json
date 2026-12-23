@@ -1,0 +1,11 @@
+{
+  "run_id": "night-ae9e6eb5",
+  "generated_at": "2026-12-23T03:47:42.809Z",
+  "routes_scanned": 4,
+  "broken": 4,
+  "fixed": 4,
+  "unfixed_with_reason": [],
+  "duration_hours": 6.21,
+  "trials": 1132000,
+  "pr_url": ""
+}

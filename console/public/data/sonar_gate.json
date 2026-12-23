@@ -1,0 +1,38 @@
+{
+  "run_id": "sonarcloud-main",
+  "generated_at": "2026-12-23T05:11:34.848Z",
+  "status": "ERROR",
+  "url": "https://sonarcloud.io/summary/overall?id=orjinameh_pagedrift-agent",
+  "conditions": [
+    {
+      "metric": "new_reliability_rating",
+      "status": "ERROR",
+      "value": "4",
+      "threshold": "1"
+    },
+    {
+      "metric": "new_security_rating",
+      "status": "ERROR",
+      "value": "5",
+      "threshold": "1"
+    },
+    {
+      "metric": "new_maintainability_rating",
+      "status": "OK",
+      "value": "1",
+      "threshold": "1"
+    },
+    {
+      "metric": "new_duplicated_lines_density",
+      "status": "OK",
+      "value": "0.0",
+      "threshold": "3"
+    },
+    {
+      "metric": "new_security_hotspots_reviewed",
+      "status": "OK",
+      "value": "100.0",
+      "threshold": "100"
+    }
+  ]
+}
