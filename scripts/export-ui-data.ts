@@ -95,7 +95,7 @@ async function main() {
 
   const gate = await sonar();
   save('sonar_gate', gate);
-  console.log('sonar', gate.status);
+  console.log('sonar gate saved');
 }
 
 main().catch((error) => {

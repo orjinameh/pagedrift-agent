@@ -157,9 +157,7 @@ export function OmegaModalContent({
         ? 'checkpointing (replay)'
         : phase === 'resuming'
           ? 'resuming (replay)'
-          : phase === 'resumed'
-            ? state.data.status
-            : state.data.status;
+          : state.data.status;
 
   const statusTone =
     phase === 'killed'
